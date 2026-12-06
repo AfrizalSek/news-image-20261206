@@ -543,18 +543,37 @@ def scene_tunnel(x, y, w, h):
     fill(x, y, w, h, (18, 18, 24))
     polyfill([(x + int(w * 0.10), y + h), (x + int(w * 0.18), y + int(h * 0.25)),
               (x + int(w * 0.82), y + int(h * 0.25)), (x + int(w * 0.90), y + h)], (58, 52, 46))
+    # road markings leading into the tunnel
+    for i in range(5):
+        fill(x + int(w * (0.46 + (i % 2) * 0.02)), y + int(h * (0.82 + i * 0.035)),
+             int(w * 0.03), int(h * 0.02), (210, 200, 170))
     # flames
     polyfill([(x + int(w * 0.38), y + h), (x + int(w * 0.46), y + int(h * 0.10)),
               (x + int(w * 0.54), y + h)], (232, 110, 20))
     polyfill([(x + int(w * 0.46), y + h), (x + int(w * 0.50), y + int(h * 0.35)),
               (x + int(w * 0.56), y + h)], (255, 190, 60))
+    # second flame tongue, smaller, to the left
+    polyfill([(x + int(w * 0.30), y + h), (x + int(w * 0.34), y + int(h * 0.45)),
+              (x + int(w * 0.39), y + h)], (220, 90, 24))
     # bus behind the blaze
     fill(x + int(w * 0.62), y + int(h * 0.55), int(w * 0.24), int(h * 0.30), (198, 160, 40))
     for i in range(4):
         fill(x + int(w * (0.64 + i * 0.05)), y + int(h * 0.60), int(w * 0.03), int(h * 0.12), (20, 20, 26))
+    # bus roof line and wheels
+    hline(x + int(w * 0.62), y + int(h * 0.55), int(w * 0.24), (140, 110, 26), 2)
+    circle(x + int(w * 0.67), y + int(h * 0.86), max(2, h // 16), (16, 16, 20))
+    circle(x + int(w * 0.81), y + int(h * 0.86), max(2, h // 16), (16, 16, 20))
+    # emergency beacon glow on the tunnel wall
+    circle(x + int(w * 0.14), y + int(h * 0.30), max(3, h // 11), (255, 60, 40))
+    circle(x + int(w * 0.14), y + int(h * 0.30), max(2, h // 18), (255, 180, 120))
     # smoke
     circle(x + int(w * 0.30), y + int(h * 0.30), max(3, h // 10), (120, 118, 112))
     circle(x + int(w * 0.70), y + int(h * 0.22), max(3, h // 12), (140, 138, 130))
+    circle(x + int(w * 0.55), y + int(h * 0.14), max(3, h // 13), (100, 98, 94))
+    # heat shimmer dots above the flames
+    for i in range(4):
+        circle(x + int(w * (0.44 + i * 0.03)), y + int(h * (0.08 + (i % 2) * 0.06)),
+               1, (255, 200, 120))
 
 
 def scene_rekodiq(x, y, w, h):
@@ -580,6 +599,9 @@ def scene_f16(x, y, w, h):
     fill(x, y + int(h * 0.62), w, int(h * 0.38), (24, 68, 110))
     # sun glare
     circle(x + int(w * 0.82), y + int(h * 0.22), max(4, h // 12), (255, 230, 170))
+    # thin clouds
+    for (cfx, cfy, cfw) in ((0.08, 0.16, 0.20), (0.44, 0.10, 0.16), (0.66, 0.34, 0.18)):
+        fill(x + int(w * cfx), y + int(h * cfy), int(w * cfw), max(2, h // 18), (200, 214, 228))
     # jet silhouette diving
     polyfill([(x + int(w * 0.30), y + int(h * 0.30)), (x + int(w * 0.52), y + int(h * 0.52)),
               (x + int(w * 0.40), y + int(h * 0.44))], (20, 22, 30))
@@ -588,29 +610,58 @@ def scene_f16(x, y, w, h):
     # ejection smoke trail
     for i in range(5):
         circle(x + int(w * (0.24 - i * 0.02)), y + int(h * (0.26 + i * 0.02)), max(2, h // 14 - i), (220, 222, 226))
+    # parachute canopy above the pilot
+    polyfill([(x + int(w * 0.18), y + int(h * 0.34)), (x + int(w * 0.24), y + int(h * 0.22)),
+              (x + int(w * 0.30), y + int(h * 0.34))], (240, 120, 60))
+    line(x + int(w * 0.24), y + int(h * 0.34), x + int(w * 0.24), y + int(h * 0.44), (240, 240, 240))
+    # wave crests on the sea
+    for i in range(4):
+        wx = x + int(w * (0.06 + i * 0.22))
+        line(wx, y + int(h * 0.72), wx + int(w * 0.08), y + int(h * 0.72), (160, 200, 230))
+        line(wx + int(w * 0.04), y + int(h * 0.86), wx + int(w * 0.12), y + int(h * 0.86), (140, 185, 220))
     # drone boat on the water
     fill(x + int(w * 0.62), y + int(h * 0.72), int(w * 0.20), int(h * 0.14), (240, 242, 244))
     vline(x + int(w * 0.72), y + int(h * 0.55), int(h * 0.18), (240, 242, 244), 2)
     circle(x + int(w * 0.72), y + int(h * 0.52), 2, (232, 60, 30))
     line(x + int(w * 0.58), y + int(h * 0.80), x + int(w * 0.86), y + int(h * 0.80), (255, 255, 255))
+    # rescue wake behind the boat
+    for i in range(3):
+        line(x + int(w * (0.50 - i * 0.04)), y + int(h * (0.78 + i * 0.03)),
+             x + int(w * (0.58 - i * 0.04)), y + int(h * (0.78 + i * 0.03)), (220, 235, 245))
 
 
 def scene_ukraine(x, y, w, h):
     _sky(x, y, w, h, (14, 18, 38), (60, 52, 70))
+    # city skyline behind the dam
+    for (fx, fw, fh) in ((0.04, 0.07, 0.30), (0.13, 0.05, 0.42), (0.20, 0.08, 0.26),
+                         (0.84, 0.06, 0.36), (0.92, 0.05, 0.28)):
+        fill(x + int(w * fx), y + int(h * (0.55 - fh)), int(w * fw), int(h * fh), (40, 42, 58))
+    # lit windows in the skyline
+    for (wx, wy) in ((0.06, 0.34), (0.15, 0.26), (0.22, 0.38), (0.86, 0.30), (0.93, 0.36)):
+        fill(x + int(w * wx), y + int(h * wy), 2, 2, (255, 210, 120))
     # dam wall
     fill(x + int(w * 0.08), y + int(h * 0.55), int(w * 0.84), int(h * 0.30), (120, 122, 128))
     for i in range(5):
         fill(x + int(w * (0.14 + i * 0.15)), y + int(h * 0.62), int(w * 0.07), int(h * 0.23), (70, 72, 80))
     # water below
     fill(x, y + int(h * 0.85), w, int(h * 0.15), (40, 90, 130))
+    for i in range(3):
+        line(x + int(w * (0.10 + i * 0.30)), y + int(h * 0.92),
+             x + int(w * (0.22 + i * 0.30)), y + int(h * 0.92), (140, 180, 210))
     # explosion over the dam
     cx, cy = x + int(w * 0.72), y + int(h * 0.38)
     for (dx, dy) in ((0, -1), (1, -1), (1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1)):
         line(cx, cy, cx + dx * int(w * 0.12), cy + dy * int(h * 0.40), (255, 180, 60))
     circle(cx, cy, max(3, h // 8), (255, 120, 30))
+    # secondary fire on the far bank
+    circle(x + int(w * 0.16), y + int(h * 0.50), max(2, h // 12), (255, 140, 40))
     # missile trails
     line(x + int(w * 0.10), y + int(h * 0.10), x + int(w * 0.30), y + int(h * 0.35), (255, 220, 150))
     line(x + int(w * 0.22), y + int(h * 0.05), x + int(w * 0.42), y + int(h * 0.30), (255, 220, 150))
+    # interceptor burst, upper right
+    for (dx, dy) in ((0, -1), (1, 0), (0, 1), (-1, 0)):
+        line(x + int(w * 0.88), y + int(h * 0.16),
+             x + int(w * 0.88) + dx * 6, y + int(h * 0.16) + dy * 4, (255, 255, 255))
 
 
 def scene_gaza(x, y, w, h):
@@ -623,12 +674,26 @@ def scene_gaza(x, y, w, h):
         polyfill([(tx - int(w * 0.09), ty), (tx, ty - int(h * 0.42)),
                   (tx + int(w * 0.09), ty)], (232, 230, 222) if i % 2 == 0 else (200, 198, 188))
         line(tx, ty - int(h * 0.42), tx, ty, (120, 116, 108))
+    # a leaning tent, half-collapsed in the water
+    lx, ly = x + int(w * 0.50), y + int(h * 0.64)
+    polyfill([(lx - int(w * 0.08), ly), (lx + int(w * 0.02), ly - int(h * 0.26)),
+              (lx + int(w * 0.10), ly)], (180, 176, 166))
     # rain streaks
     for i in range(8):
         rx = x + int(w * (0.06 + i * 0.12))
         line(rx, y + int(h * 0.08), rx - 3, y + int(h * 0.30), (210, 220, 228))
+    # second, fainter rain layer
+    for i in range(6):
+        rx = x + int(w * (0.12 + i * 0.15))
+        line(rx, y + int(h * 0.34), rx - 2, y + int(h * 0.50), (190, 200, 210))
     # waterline
     line(x, y + int(h * 0.68), x + w, y + int(h * 0.68), (220, 230, 238))
+    # ripples around the tents
+    for (rx, ry) in ((0.12, 0.74), (0.38, 0.78), (0.64, 0.74), (0.86, 0.78)):
+        line(x + int(w * rx) - 8, y + int(h * ry), x + int(w * rx) + 8, y + int(h * ry),
+             (200, 220, 232))
+    # distant ruined wall on the horizon
+    fill(x + int(w * 0.70), y + int(h * 0.52), int(w * 0.22), int(h * 0.10), (110, 108, 100))
 
 
 def scene_forthood(x, y, w, h):
@@ -652,40 +717,86 @@ def scene_forthood(x, y, w, h):
 def scene_doha(x, y, w, h):
     _sky(x, y, w, h, (200, 160, 100), (240, 210, 160))
     fill(x, y + int(h * 0.70), w, int(h * 0.30), (150, 110, 60))
-    # Doha towers
-    for (fx, fw, fh) in ((0.08, 0.10, 0.55), (0.24, 0.08, 0.70), (0.38, 0.12, 0.45),
-                         (0.56, 0.09, 0.62), (0.70, 0.11, 0.40), (0.86, 0.08, 0.52)):
+    # crescent moon (pale disc with sky-toned bite taken out)
+    mx, my = x + int(w * 0.94), y + int(h * 0.12)
+    mr = max(6, h // 7)
+    circle(mx, my, mr, (255, 244, 210))
+    circle(mx + mr // 2, my - mr // 4, mr - 1, (205, 166, 107))
+    # stars
+    for (sx, sy) in ((0.10, 0.10), (0.22, 0.06), (0.45, 0.08), (0.62, 0.12), (0.94, 0.08)):
+        fill(x + int(w * sx), y + int(h * sy), 2, 2, (255, 244, 210))
+    # Doha towers, varied heights
+    towers = ((0.04, 0.08, 0.42), (0.13, 0.09, 0.58), (0.24, 0.08, 0.70),
+              (0.34, 0.07, 0.48), (0.43, 0.11, 0.60), (0.56, 0.09, 0.62),
+              (0.67, 0.08, 0.44), (0.77, 0.10, 0.55), (0.89, 0.07, 0.38))
+    for (fx, fw, fh) in towers:
         fill(x + int(w * fx), y + int(h * (0.70 - fh)), int(w * fw), int(h * fh), (52, 44, 60))
+    # lit windows on the towers
+    for (fx, fw, fh) in towers:
+        for wy in (0.18, 0.34, 0.50):
+            if wy < fh:
+                fill(x + int(w * (fx + fw * 0.25)), y + int(h * (0.70 - wy)),
+                     max(2, int(w * 0.02)), max(2, int(h * 0.04)), (255, 220, 130))
+                fill(x + int(w * (fx + fw * 0.60)), y + int(h * (0.70 - wy - 0.06)),
+                     max(2, int(w * 0.02)), max(2, int(h * 0.04)), (255, 220, 130))
     # maroon band (Qatar)
     fill(x, y + int(h * 0.70), w, int(h * 0.08), (128, 30, 52))
-    # sun
-    circle(x + int(w * 0.50), y + int(h * 0.22), max(4, h // 12), (255, 240, 200))
+    # dhow boat silhouette on the water
+    bx, by = x + int(w * 0.60), y + int(h * 0.84)
+    line(bx + int(w * 0.06), by - int(h * 0.10), bx + int(w * 0.06), by, (30, 24, 34))
+    polyfill([(bx + int(w * 0.06), by - int(h * 0.10)), (bx + int(w * 0.14), by - int(h * 0.02)),
+              (bx + int(w * 0.06), by - int(h * 0.02))], (40, 32, 44))
+    polyfill([(bx, by), (bx + int(w * 0.16), by), (bx + int(w * 0.13), by + int(h * 0.05)),
+              (bx + int(w * 0.03), by + int(h * 0.05))], (30, 24, 34))
+    hline(bx - int(w * 0.02), by + int(h * 0.07), int(w * 0.20), (240, 210, 160), 1)
 
 
 def scene_farasan(x, y, w, h):
     _sky(x, y, w, h, (20, 50, 80), (90, 130, 170))
     fill(x, y + int(h * 0.60), w, int(h * 0.40), (26, 80, 120))
+    # waves on the water
+    for (wx, wy, wl) in ((0.05, 0.72, 0.12), (0.30, 0.80, 0.16), (0.55, 0.74, 0.12),
+                         (0.75, 0.86, 0.14), (0.15, 0.90, 0.12), (0.45, 0.92, 0.16)):
+        hline(x + int(w * wx), y + int(h * wy), int(w * wl), (120, 180, 210), 1)
+        hline(x + int(w * (wx + 0.03)), y + int(h * (wy + 0.03)), int(w * (wl * 0.6)),
+              (90, 150, 190), 1)
     # floating pier
     fill(x + int(w * 0.10), y + int(h * 0.58), int(w * 0.55), int(h * 0.12), (90, 88, 80))
     for i in range(4):
         vline(x + int(w * (0.16 + i * 0.12)), y + int(h * 0.70), int(h * 0.14), (70, 68, 60), 2)
-    # missile arc + impact
-    for i in range(6):
-        circle(x + int(w * (0.78 + i * 0.015)), y + int(h * (0.55 - i * 0.07)), 2, (255, 220, 150))
+    # Saudi-flag-colored marker on the pier (green flag on a pole)
+    px = x + int(w * 0.60)
+    vline(px, y + int(h * 0.40), int(h * 0.18), (220, 220, 210), 2)
+    fill(px + 2, y + int(h * 0.40), int(w * 0.09), int(h * 0.09), (0, 110, 60))
+    hline(px + 4, y + int(h * 0.44), int(w * 0.06), (255, 255, 255), 1)
+    # missile arc + impact (denser trail)
+    for i in range(11):
+        circle(x + int(w * (0.74 + i * 0.016)), y + int(h * (0.58 - i * 0.045)), 2, (255, 220, 150))
+    for i in range(5):
+        circle(x + int(w * (0.70 + i * 0.012)), y + int(h * (0.62 - i * 0.03)), 1, (255, 180, 100))
     cx, cy = x + int(w * 0.38), y + int(h * 0.50)
     for (dx, dy) in ((0, -1), (1, -1), (1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1)):
         line(cx, cy, cx + dx * int(w * 0.10), cy + dy * int(h * 0.35), (255, 170, 60))
     circle(cx, cy, max(3, h // 8), (255, 110, 30))
-    # island
+    # islands: main + second smaller one
     fill(x + int(w * 0.78), y + int(h * 0.66), int(w * 0.18), int(h * 0.10), (120, 110, 84))
+    fill(x + int(w * 0.02), y + int(h * 0.70), int(w * 0.12), int(h * 0.07), (110, 102, 78))
+    fill(x + int(w * 0.05), y + int(h * 0.66), int(w * 0.05), int(h * 0.04), (90, 84, 64))
 
 
 def scene_nasdaq(x, y, w, h):
     fill(x, y, w, h, (248, 246, 240))
-    # grid
+    # grid with tick marks
     for i in range(1, 4):
-        hline(x + int(w * 0.06), y + int(h * i / 4), int(w * 0.88), (220, 218, 210), 1)
-    # falling line
+        gy = y + int(h * i / 4)
+        hline(x + int(w * 0.06), gy, int(w * 0.88), (220, 218, 210), 1)
+        for tx in (0.06, 0.28, 0.50, 0.72, 0.94):
+            vline(x + int(w * tx), gy - 2, 5, (200, 198, 190), 1)
+    # S&P 500 second line (fainter, shallower fall)
+    sp = [(0.08, 0.30), (0.25, 0.34), (0.42, 0.44), (0.58, 0.42), (0.74, 0.58), (0.92, 0.68)]
+    for (fx0, fy0), (fx1, fy1) in zip(sp, sp[1:]):
+        line(x + int(w * fx0), y + int(h * fy0), x + int(w * fx1), y + int(h * fy1), (110, 130, 120))
+    # falling line (Nasdaq)
     pts = [(0.08, 0.25), (0.25, 0.30), (0.42, 0.48), (0.58, 0.42), (0.74, 0.68), (0.92, 0.82)]
     for (fx0, fy0), (fx1, fy1) in zip(pts, pts[1:]):
         line(x + int(w * fx0), y + int(h * fy0), x + int(w * fx1), y + int(h * fy1), (176, 30, 36))
@@ -693,6 +804,9 @@ def scene_nasdaq(x, y, w, h):
     polyfill([(x + int(w * 0.92), y + int(h * 0.82)), (x + int(w * 0.84), y + int(h * 0.76)),
               (x + int(w * 0.88), y + int(h * 0.90))], (176, 30, 36))
     txt(SANSB, 12, x + int(w * 0.08), y + int(h * 0.22), "-2.37%", (176, 30, 36))
+    # axis labels
+    txt(SANSB, 10, x + int(w * 0.08), y + int(h * 0.90), "NOV", (120, 118, 110))
+    txt(SANSB, 10, x + int(w * 0.74), y + int(h * 0.90), "DEC", (120, 118, 110))
 
 
 def scene_nvidia(x, y, w, h):
@@ -712,16 +826,25 @@ def scene_nvidia(x, y, w, h):
 
 def scene_chess(x, y, w, h):
     fill(x, y, w, h, (238, 230, 210))
-    # mini board
+    # full 8x8 board, small but legible
     bs = int(h * 0.78)
     bx, by = x + int(w * 0.06), y + int(h * 0.11)
-    for r in range(4):
-        for c in range(4):
-            fill(bx + c * bs // 2, by + r * bs // 2, bs // 4 + 1, bs // 4 + 1, (60, 48, 36))
-            fill(bx + bs // 4 + c * bs // 2, by + bs // 4 + r * bs // 2, bs // 4 + 1, bs // 4 + 1, (60, 48, 36))
-    # pieces
-    circle(bx + bs // 4, by + bs // 4, max(3, h // 10), (245, 245, 240))
-    circle(bx + bs - bs // 4, by + bs - bs // 4, max(3, h // 10), (30, 30, 34))
+    cell = bs // 8
+    for r in range(8):
+        for c in range(8):
+            if (r + c) % 2 == 1:
+                fill(bx + c * cell, by + r * cell, cell + 1, cell + 1, (60, 48, 36))
+    # board frame
+    rect(bx - 1, by - 1, bs + 2, bs + 2, (40, 32, 22), 1)
+    # pieces: white king and black queen on their squares
+    circle(bx + 3 * cell + cell // 2, by + 7 * cell + cell // 2, max(2, cell // 2), (245, 245, 240))
+    circle(bx + 4 * cell + cell // 2, by + 0 * cell + cell // 2, max(2, cell // 2), (30, 30, 34))
+    # a white pawn mid-board, a black knight beside it
+    circle(bx + 4 * cell + cell // 2, by + 4 * cell + cell // 2, max(2, cell // 3), (245, 245, 240))
+    fill(bx + 5 * cell + 1, by + 3 * cell + 1, cell - 2, cell - 2, (30, 30, 34))
+    # last-move highlight on two squares
+    rect(bx + 4 * cell, by + 4 * cell, cell, cell, (200, 170, 60), 1)
+    rect(bx + 4 * cell, by + 5 * cell, cell, cell, (200, 170, 60), 1)
     txt(SERIFB, 13, x + int(w * 0.62), y + int(h * 0.55), "5.5-3.5", INK)
 
 
@@ -737,15 +860,27 @@ def scene_football(x, y, w, h):
 
 def scene_swim(x, y, w, h):
     _sky(x, y, w, h, (30, 110, 180), (90, 170, 220))
-    # lane ropes
-    for i in range(3):
-        ly = y + int(h * (0.30 + i * 0.22))
+    # lane ropes (5 lanes)
+    for i in range(5):
+        ly = y + int(h * (0.24 + i * 0.15))
         for lx in range(0, w, 14):
-            fill(x + lx, ly, 7, 2, (255, 220, 60) if i == 1 else (255, 255, 255))
-    # swimmer: cap + arm
+            fill(x + lx, ly, 7, 2, (255, 220, 60) if i == 2 else (255, 255, 255))
+    # scoreboard wall with the record time (drawn after ropes so it covers them)
+    fill(x + int(w * 0.68), y + int(h * 0.02), int(w * 0.30), int(h * 0.30), (20, 40, 70))
+    rect(x + int(w * 0.68), y + int(h * 0.02), int(w * 0.30), int(h * 0.30), (255, 255, 255), 1)
+    txt(SANSB, 10, x + int(w * 0.71), y + int(h * 0.07), "3:52.23", (255, 220, 60))
+    # swimmer 1: cap + arm
     circle(x + int(w * 0.30), y + int(h * 0.42), max(3, h // 9), (240, 200, 160))
     line(x + int(w * 0.30), y + int(h * 0.42), x + int(w * 0.55), y + int(h * 0.55), (240, 200, 160))
     line(x + int(w * 0.55), y + int(h * 0.55), x + int(w * 0.78), y + int(h * 0.48), (240, 200, 160))
+    # swimmer 2 (lower lane, dark cap)
+    circle(x + int(w * 0.24), y + int(h * 0.68), max(3, h // 10), (40, 60, 90))
+    line(x + int(w * 0.24), y + int(h * 0.68), x + int(w * 0.48), y + int(h * 0.80), (40, 60, 90))
+    line(x + int(w * 0.48), y + int(h * 0.80), x + int(w * 0.72), y + int(h * 0.72), (40, 60, 90))
+    # splash droplets around both swimmers
+    for (dx, dy, r) in ((0.34, 0.36, 2), (0.52, 0.50, 1), (0.60, 0.60, 2), (0.74, 0.44, 1),
+                        (0.28, 0.62, 2), (0.46, 0.76, 1), (0.68, 0.68, 2), (0.20, 0.72, 1)):
+        circle(x + int(w * dx), y + int(h * dy), r, (255, 255, 255))
     txt(SANSB, 11, x + int(w * 0.62), y + int(h * 0.28), "WR", (255, 255, 255))
 
 MAP_LAND = [
@@ -928,9 +1063,9 @@ STRIP = [
 TIMELINE = [
  ("06:30", "KOSPI closes 5,241.55, \u22125.01% (4 Dec)"),
  ("13:30", "US jobs: \u22126,000, jobless 4.0% (4 Dec)"),
- ("15:50", "Fujian tunnel fire traps bus (4 Dec)"),
- ("09:59", "Reuters: 12 killed in Ukraine strikes (5 Dec)"),
- ("21:00", "SpaceX NROL-132 lifts off"),
+ ("15:50", "Fujian tunnel fire (4 Dec)"),
+ ("09:59", "Reuters: 12 killed in Ukraine (5 Dec)"),
+ ("21:00", "SpaceX NROL-132 launch"),
 ]
 
 # ================= CHUNK 4: LAYOUT (real API) =================
